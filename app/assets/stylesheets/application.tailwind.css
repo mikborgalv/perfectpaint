@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply antialiased;
+  }
+}
+
+@layer components {
+  /* Custom button styles */
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg text-sm font-medium transition-colors;
+    @apply bg-blue-600 text-white hover:bg-blue-700;
+    @apply h-10 px-6;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg text-sm font-medium transition-colors;
+    @apply border-2 border-gray-300 bg-white hover:bg-gray-50;
+    @apply h-10 px-6;
+  }
+  
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-lg text-sm font-medium transition-colors;
+    @apply border-2 border-blue-600 text-blue-600 hover:bg-blue-50;
+    @apply h-10 px-6;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-white rounded-xl shadow-lg border border-gray-200;
+  }
+  
+  .card-hover {
+    @apply transition-all hover:shadow-xl hover:border-blue-600;
+  }
+
+  /* Input styles */
+  .input {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg;
+    @apply focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+    @apply transition-all;
+  }
+
+  /* Container */
+  .container {
+    @apply mx-auto px-4;
+    max-width: 1280px;
+  }
+}
+
+@layer utilities {
+  /* Smooth scrolling offset for fixed header */
+  .scroll-mt-20 {
+    scroll-margin-top: 5rem;
+  }
+  
+  /* Text gradients */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-blue-400;
+  }
+  
+  /* Animations */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  .animate-slide-in {
+    animation: slideIn 0.5s ease-out;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2563eb;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1e40af;
+}

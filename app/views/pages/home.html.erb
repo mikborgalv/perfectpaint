@@ -1,0 +1,13 @@
+<%= render "shared/header" %>
+
+<main>
+  <%= render "sections/hero" %>
+  <%= render "sections/services", services: @services %>
+  <%= render "sections/why_choose_us" %>
+  <%= render "sections/gallery", projects: @projects %>
+  <%= render "sections/testimonials", testimonials: @testimonials %>
+  <%= render "sections/cta" %>
+  <%= render "sections/contact_form", contact_inquiry: @contact_inquiry %>
+</main>
+
+<%= render "shared/footer" %>

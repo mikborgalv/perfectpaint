@@ -1,0 +1,18 @@
+<section id="contact" class="py-16 md:py-24 bg-white" data-controller="scroll-animation">
+  <div class="container mx-auto px-4">
+    <div class="max-w-2xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center mb-12" data-scroll-animation-target="fadeIn">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900">Get Your Free Quote</h2>
+        <p class="text-lg text-gray-600">
+          Fill out the form below and we'll get back to you within 24 hours
+        </p>
+      </div>
+
+      <!-- Contact Form -->
+      <div id="contact_form" data-scroll-animation-target="fadeIn">
+        <%= render "contact_inquiries/form", contact_inquiry: contact_inquiry %>
+      </div>
+    </div>
+  </div>
+</section>

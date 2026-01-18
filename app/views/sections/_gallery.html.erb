@@ -1,0 +1,44 @@
+<section id="gallery" class="py-16 md:py-24 bg-white" data-controller="scroll-animation gallery">
+  <div class="container mx-auto px-4">
+    <!-- Section Header -->
+    <div class="text-center mb-12" data-scroll-animation-target="fadeIn">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900">Our Recent Work</h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        See the quality and attention to detail we bring to every project
+      </p>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <% projects.each_with_index do |project, index| %>
+        <div class="group relative overflow-hidden rounded-xl shadow-lg cursor-pointer" 
+             data-scroll-animation-target="fadeIn"
+             data-action="click->gallery#open"
+             data-gallery-image-param="<%= project.image_url %>"
+             style="transition-delay: <%= index * 100 %>ms">
+          <!-- Image -->
+          <%= image_tag project.image_url, 
+            alt: project.title, 
+            class: "w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110" %>
+
+          <!-- Overlay -->
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+              <p class="text-sm opacity-80 mb-1"><%= project.category.titleize %></p>
+              <h3 class="text-xl font-bold"><%= project.title %></h3>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Modal for full-size image -->
+  <div class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4" 
+       data-gallery-target="modal"
+       data-action="click->gallery#close">
+    <div class="max-w-4xl w-full">
+      <img data-gallery-target="modalImage" class="w-full h-auto rounded-lg" alt="Gallery image">
+    </div>
+  </div>
+</section>
