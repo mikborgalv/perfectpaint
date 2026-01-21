@@ -1,0 +1,29 @@
+databases:
+  - name: perfectpaintco-db
+    plan: free
+    databaseName: perfectpaintco_production
+    user: perfectpaintco
+
+services:
+  - type: web
+    name: perfectpaintco
+    runtime: ruby
+    plan: free
+    region: oregon
+    buildCommand: |
+      bundle install
+      bundle exec rails assets:precompile
+    startCommand: bundle exec rails server -b 0.0.0.0 -p 3000
+    envVars:
+      - key: RAILS_ENV
+        value: production
+      - key: RAILS_SERVE_STATIC_FILES
+        value: "true"
+      - key: RAILS_LOG_TO_STDOUT
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: perfectpaintco-db
+          property: connectionString
+      - key: SECRET_KEY_BASE
+        generateValue: true
